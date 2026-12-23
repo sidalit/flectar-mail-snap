@@ -59,8 +59,8 @@ parts:
   flectar-mail:
     plugin: dump
     source:
-      - to amd64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail_${SNAPCRAFT_PROJECT_VERSION}_amd64.deb
-      - to arm64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail_${SNAPCRAFT_PROJECT_VERSION}_arm64.deb
-    source-type: deb
+      - to amd64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail-$SNAPCRAFT_PROJECT_VERSION-linux-x64.rpm
+      - to arm64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail-$SNAPCRAFT_PROJECT_VERSION-linux-arm64.rpm
+    source-type: rpm
     stage-packages:
       - libxkbcommon-x11-0
