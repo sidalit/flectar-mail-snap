@@ -1,0 +1,66 @@
+name: flectar-mail
+base: core26
+version: '0.1.0-beta.1'
+title: Flectar Mail
+icon: snap/gui/flectar-mail.png
+summary: Email, calendars and contacts in a fast native client
+description: |
+  Flectar Mail is a native, offline-first home for your email, calendars and
+  contacts. It works with Gmail, Outlook and Microsoft 365, and with IMAP,
+  POP3, SMTP, JMAP, CalDAV and CardDAV services. Messages are drawn by a Rust
+  renderer instead of a web view, and remote images stay blocked until you
+  allow them.
+
+  **Getting started**
+
+  Connect your desktop keyring as shown below, then open Flectar Mail from
+  your application menu and add an account. Gmail and Microsoft accounts sign
+  in through your web browser.
+
+  **Access**
+
+  Flectar Mail keeps passwords and sign-ins in the desktop keyring. Before
+  adding an account, run:
+
+     sudo snap connect flectar-mail:password-manager-service
+
+  This is an unofficial snap. It is not produced or supported by Flectar.
+license: AGPL-3.0-only
+grade: stable
+confinement: strict
+website: https://flectar.com/mail
+source-code:
+  - https://github.com/flectar/mail
+  - https://github.com/sidalit/flectar-mail-snap
+issues:
+  - https://github.com/flectar/mail/issues
+  - https://github.com/sidalit/flectar-mail-snap/issues
+contact: https://github.com/sidalit/flectar-mail-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  flectar-mail:
+    command: usr/bin/flectar-mail
+    desktop: usr/share/applications/com.flectar.mail.desktop
+    extensions: [gnome]
+    autostart: com.flectar.mail.desktop
+    plugs:
+      - home
+      - network
+      - network-bind
+      - network-status
+      - password-manager-service
+      - unity7
+
+parts:
+  flectar-mail:
+    plugin: dump
+    source:
+      - to amd64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail_${SNAPCRAFT_PROJECT_VERSION}_amd64.deb
+      - to arm64: https://github.com/flectar/mail/releases/download/v$SNAPCRAFT_PROJECT_VERSION/flectar-mail_${SNAPCRAFT_PROJECT_VERSION}_arm64.deb
+    source-type: deb
+    stage-packages:
+      - libxkbcommon-x11-0
